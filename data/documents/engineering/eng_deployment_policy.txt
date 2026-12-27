@@ -1,0 +1,13 @@
+Deployment and Release Policy
+
+1. Code Review
+
+Every change needs 2 approvals before merging.
+
+2. Release Process
+
+Production deploys happen Tuesday to Thursday. Each release goes to a 5 percent canary for 30 minutes first. Roll back within 10 minutes if the error rate exceeds 2 percent.
+
+3. Deploy Freeze
+
+No production deploys are allowed from December 20 to January 2.

@@ -1,0 +1,12 @@
+{
+  "recall@5": 0.95,
+  "mrr": 0.9,
+  "answer_correctness": 0.9,
+  "citation_accuracy": 0.9,
+  "faithfulness": 0.95,
+  "refusal_accuracy": 0.9,
+  "false_refusal_rate": 0.05,
+  "permission_leak_rate": 0,
+  "sweep_leaks": 0,
+  "latency_p95_ms": 500
+}

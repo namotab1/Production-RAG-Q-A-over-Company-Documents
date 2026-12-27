@@ -1,0 +1,44 @@
+name: evals
+
+# Runs on every pull request (and on pushes to main). The build FAILS when a unit test fails, when any
+# quality metric drops below its threshold in evals/thresholds.json, or when a single permission leak
+# is detected.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Eval suite (offline mode, fails on regression or leak)
+        if: always()   # run even when a unit test failed, so the log shows which quality metrics dropped
+        run: python -m evals.run_evals --mode offline --check
+
+      - name: Show the metrics table on the run summary
+        if: always()
+        run: |
+          echo "## RAG eval results" >> "$GITHUB_STEP_SUMMARY"
+          cat evals/results/offline.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the full results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results/
