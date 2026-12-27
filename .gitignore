@@ -8,3 +8,4 @@ chroma_db/
 traces/
 .ipynb_checkpoints/
 evals/results/traces_*.jsonl
+DEMO_SCRIPT.md
