@@ -116,7 +116,7 @@ class ExtractiveAnswerGenerator(AnswerGenerator):
 
     name, model = "extractive", "offline"
 
-    def __init__(self, min_coverage: float = 0.5, unseen_term_percentile: float = 0.3):
+    def __init__(self, min_coverage: float = 0.0, unseen_term_percentile: float = 0.3):
         self.min_coverage, self.unseen_percentile = min_coverage, unseen_term_percentile
 
     def generate(self, question: str, contexts: list[ContextItem], prompt: dict[str, str],
