@@ -8,8 +8,6 @@ A question-answering system over company documents built the way production team
 - **A trace for every answer** (`trace_id` returned with the answer).
 - **An eval suite that runs in CI** and fails the build on a quality drop or a single permission leak.
 
-Demo video: _add your link here_
-
 ## How a question flows
 
 ```
